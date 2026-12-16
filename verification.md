@@ -17,8 +17,13 @@ Checked locally on an Apple Silicon Mac on 2026-12-16.
 | Launch-at-login registration and actual logout/login | Unverified; did not change the user's login items or interrupt their session |
 | Overnight operation and idle logout prevention | Unverified; policy dependent |
 | Gatekeeper flow for a quarantined public download | Unverified; initial release is not notarized |
+| Sweet Suite installed-app discovery | Passed against the manager’s discovery module; recognizes name, version, and launch path |
+| GitHub Actions build and Pages deployment | Passed: [v1.0.0 workflow](https://github.com/MichaelBrandonFalk/stay-awake/actions/runs/49903505702) |
+| Live landing page, icon, manifest, public installer SHA-256 | Passed; checked after deployment |
 | Windows / Linux | Unsupported; no installers advertised |
 
 The upgrade check preserves an isolated preferences domain with the same keys used by the real app. It does not modify the user's real preferences or existing Shortcut. The original Stay Awake Toggle.app contains a Shortcut launcher, not its action definitions; access to the system-protected Shortcuts database was denied.
 
 GitHub Actions repeats compilation, DMG verification, and installation/upgrade fixture checks. Release publishing downloads the public installer and verifies its SHA-256 before generating Pages and the manifest. See the repository's Actions history for cloud execution results.
+
+Published installer SHA-256: `21792279f4ee0a59a348aacfcbb2987e6da7040383a558c2cd2a12ce16256b3b`. This is the CI-built public installer; local builds can differ.

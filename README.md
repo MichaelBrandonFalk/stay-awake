@@ -33,7 +33,7 @@ The build reads only `VERSION`, compiles the app, generates its icon and Info.pl
 
 ## Release and Pages
 
-Create the public GitHub repository `MichaelBrandonFalk/stay-awake`. Enable Pages with **GitHub Actions** as its source. Commit the code, then tag `v` followed by the exact `VERSION` value. The workflow builds and verifies a DMG, uploads it to GitHub Releases, downloads that public asset to confirm its SHA-256, and only then generates/deploys the landing page and `sweet-suite-release.json`. No placeholder hashes or URLs are published. The tag and version must match.
+Create the public GitHub repository `MichaelBrandonFalk/stay-awake`. Enable Pages with **GitHub Actions** as its source. In the `github-pages` environment, allow version tags matching `v*` as well as the main branch. Commit the code, then tag `v` followed by the exact `VERSION` value. The workflow builds and verifies a DMG, uploads it to GitHub Releases, downloads that public asset to confirm its SHA-256, and only then generates/deploys the landing page and `sweet-suite-release.json`. No placeholder hashes or URLs are published. The tag and version must match.
 
 The workflow can optionally sign and notarize using these repository secrets: `MACOS_CERTIFICATE_P12_BASE64`, `MACOS_CERTIFICATE_PASSWORD`, `KEYCHAIN_PASSWORD`, `MACOS_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_TEAM_ID`, and `APPLE_APP_PASSWORD`. Without a certificate it publishes an ad-hoc-signed build. The initial release is not notarized; macOS may require **Privacy & Security → Open Anyway** after the first launch attempt. Update release notes and the page when distributing notarized builds.
 
