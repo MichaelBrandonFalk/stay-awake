@@ -1,0 +1,10 @@
+{
+  "id": "stay-awake",
+  "name": "Stay Awake",
+  "description": "Keep your Mac awake with a menu bar toggle, timers, and automatic startup—no daily reset.",
+  "site": "https://michaelbrandonfalk.github.io/stay-awake/",
+  "icon": "stay-awake.png",
+  "platforms": ["mac"],
+  "repo": "stay-awake",
+  "direct": true
+}
