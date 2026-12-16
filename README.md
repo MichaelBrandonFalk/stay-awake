@@ -24,7 +24,7 @@ Requires an Apple Silicon Mac with Xcode Command Line Tools and Python 3. SwiftU
 
 ```sh
 python3 scripts/build.py
-python3 scripts/verify.py
+python3 scripts/verify_dmg.py
 ```
 
 The build reads only `VERSION`, compiles the app, generates its icon and Info.plist, signs the bundle, and produces `build/Stay-Awake-VERSION-macos-arm64.dmg`. By default signing is ad hoc. Set `SIGNING_IDENTITY` for Developer ID signing. The installer contains the app and an Applications shortcut. Quit and replace the existing app to upgrade; preferences live outside the bundle and are preserved.

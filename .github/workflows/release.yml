@@ -54,7 +54,7 @@ jobs:
             export SIGNING_IDENTITY="$RELEASE_IDENTITY"
           fi
           python3 scripts/build.py
-          python3 scripts/verify.py
+          python3 scripts/verify_dmg.py
       - name: Notarize final installer
         if: startsWith(github.ref, 'refs/tags/') && steps.signing.outputs.enabled == 'true'
         env:

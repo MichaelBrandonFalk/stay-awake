@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check actual bundle metadata, architecture, native assertions, and replacement installs."""
-import pathlib, plistlib, shutil, subprocess, tempfile, uuid
+import pathlib, plistlib, shutil, subprocess, tempfile, uuid, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def run(*args): return subprocess.run([str(x) for x in args], check=True, capture_output=True, text=True).stdout
 def verify(app, expected):
@@ -15,7 +15,7 @@ def verify(app, expected):
     return exe
 if __name__ == '__main__':
     version = (ROOT / 'VERSION').read_text().strip()
-    source = ROOT / 'build/Stay Awake.app'
+    source = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'build/Stay Awake.app'
     verify(source, version)
     print(run(source / 'Contents/MacOS/StayAwake', '--model-test').strip())
     suite = 'com.michaelbrandonfalk.stay-awake.test.' + str(uuid.uuid4())
