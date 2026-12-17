@@ -71,7 +71,7 @@ if let index = CommandLine.arguments.firstIndex(of: "--preferences-test"), Comma
 
 final class AppModel: ObservableObject {
     @Published var active = false
-    @Published var message = "Ready when you are."
+    @Published var message = "Ready."
     @Published var mode: String { didSet { defaults.set(mode, forKey: "mode"); if active { start() } } }
     @Published var minutes: Int { didSet { defaults.set(minutes, forKey: "minutes"); if active { start() } } }
     @Published var resume: Bool { didSet { defaults.set(resume, forKey: "resume") } }
@@ -108,20 +108,20 @@ final class AppModel: ObservableObject {
             try engine.start(sleep: mode != "session", session: mode != "sleep")
             active = true
             end = minutes == 0 ? nil : Date().addingTimeInterval(Double(minutes) * 60)
-            message = minutes == 0 ? "Keeping awake until you pause or quit." : "Keeping awake for \(minutes) minutes."
+            message = minutes == 0 ? "Awake until paused." : "Keeping awake for \(minutes) minutes."
             timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.tick() }
         } catch { message = "Could not start: \(error.localizedDescription)" }
         onChange?()
     }
     func tick() {
-        if let end, Date() >= end { stop(); message = "Your awake session has finished."; return }
+        if let end, Date() >= end { stop(); message = "Timer finished."; return }
         if mode != "sleep" {
             do { try engine.pulse() } catch { stop(); message = "Session stopped: \(error.localizedDescription)" }
         }
     }
     func stop() {
         timer?.invalidate(); timer = nil; engine.stop(); active = false; end = nil
-        message = "Paused. Your Mac uses its normal sleep settings."
+        message = "Paused."
         onChange?()
     }
     func toggle() { active ? stop() : start() }
@@ -157,13 +157,13 @@ struct ContentView: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 66, height: 66)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Stay Awake").font(.system(size: 29, weight: .bold, design: .rounded))
-                    Text("A little more time, on your terms.").foregroundStyle(.secondary)
+                    Text("Keep Your Computer Awake").foregroundStyle(.secondary)
                 }
                 Spacer()
             }
             HStack {
                 Circle().fill(model.active ? Color.green : Color.secondary).frame(width: 9, height: 9)
-                Text(model.active ? "Keeping your Mac awake" : "Taking a break").font(.headline)
+                Text(model.active ? "Awake" : "Paused").font(.headline)
                 Spacer()
                 Button(model.active ? "Pause" : "Keep awake") { model.toggle() }.buttonStyle(.borderedProminent).controlSize(.large)
             }.padding(18).background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 16))
@@ -173,10 +173,10 @@ struct ContentView: View {
                     Text("Screen & session").tag("session")
                     Text("Both").tag("both")
                 }.pickerStyle(.segmented)
-                Text(model.mode == "sleep" ? "Prevent idle sleep while allowing your display to turn off." : "Keep the display on and periodically declare user activity. This also prevents idle sleep.")
+                Text(model.mode == "sleep" ? "Keep the computer awake. Allow screen sleep." : "Keep the screen and computer awake.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Picker("Duration", selection: $model.minutes) {
-                    Text("Until I pause — no daily reset").tag(0)
+                    Text("Until I pause").tag(0)
                     Text("30 minutes").tag(30); Text("1 hour").tag(60)
                     Text("2 hours").tag(120); Text("4 hours").tag(240)
                 }
@@ -184,8 +184,8 @@ struct ContentView: View {
             Divider()
             VStack(alignment: .leading, spacing: 12) {
                 Toggle("Launch at login", isOn: Binding(get: { model.login }, set: { model.setLogin($0) }))
-                Toggle("Resume keeping awake when the app opens", isOn: $model.resume)
-                Text("Enable both options and choose no daily reset to keep your routine automatic.").font(.caption).foregroundStyle(.secondary)
+                Toggle("Resume on launch", isOn: $model.resume)
+                Text("Enable both for automatic use.").font(.caption).foregroundStyle(.secondary)
                 if model.loginNeedsApproval {
                     Button("Allow in Login Items…") { SMAppService.openSystemSettingsLoginItems() }
                 }
@@ -193,14 +193,14 @@ struct ContentView: View {
             Text(model.message).font(.callout).foregroundStyle(model.active ? Color.green : Color.secondary).accessibilityIdentifier("sessionStatus")
             if let end = model.end { Text("Finishes \(end.formatted(date: .omitted, time: .shortened))").font(.caption) }
             Spacer(minLength: 0)
-            Text("Closing this window keeps Stay Awake in the menu bar. Quit releases all sleep prevention. Manual lock, logout, lid closure, and managed security policies still apply. Idle logout prevention depends on your Mac’s settings.")
+            Text("Runs in the menu bar. Quit to stop. System lock and logout policies still apply.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
-                Text("v\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") · Made for Mikey’s Sweet Suite").font(.caption2).foregroundStyle(.secondary)
+                Text("v\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")").font(.caption2).foregroundStyle(.secondary)
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }.font(.caption)
             }
-        }.padding(28).frame(width: 510, height: 590).background(Color(nsColor: .windowBackgroundColor)).onAppear { model.refreshLogin() }
+        }.padding(28).frame(width: 510, height: 510).background(Color(nsColor: .windowBackgroundColor)).onAppear { model.refreshLogin() }
     }
 }
 
@@ -212,7 +212,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let others = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "com.michaelbrandonfalk.stay-awake").filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
         if let other = others.first { other.activate(); NSApp.terminate(nil); return }
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 510, height: 590), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 510, height: 510), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
         window.appearance = NSAppearance(named: .darkAqua)
         window.title = "Stay Awake"; window.contentView = NSHostingView(rootView: ContentView(model: model)); window.center(); window.delegate = self
         window.isReleasedWhenClosed = false

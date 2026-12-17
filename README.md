@@ -1,6 +1,8 @@
 # Stay Awake
 
-A native macOS menu bar app that keeps your computer awake, with optional automatic startup and no daily reset. Runs independently or installs through Mikey’s Sweet Suite.
+Keep Your Computer Awake.
+
+[Download for Mac](https://michaelbrandonfalk.github.io/stay-awake/) · macOS 13+ · Apple Silicon.
 
 ## Everyday use
 
@@ -10,7 +12,7 @@ Install **Stay Awake.app** in Applications. Choose a mode and click **Keep awake
 - **Screen & session:** keep the screen on and declare user activity every 15 seconds. macOS display assertions also prevent idle system sleep.
 - **Both:** explicitly request both system and display assertions, plus user activity.
 
-For automatic daily operation, choose **Until I pause — no daily reset**, then enable **Launch at login** and **Resume keeping awake when the app opens**. Login registration uses macOS Service Management; approve it in System Settings if requested. Closing the window leaves the menu bar control running. Pause stops the current session; Quit releases all assertions. Resume remains an independent preference, so reopening the app starts a new session when enabled. Timed sessions restart with their full duration on app launch when resume is enabled.
+For automatic daily operation, choose **Until I pause**, then enable **Launch at login** and **Resume on launch**. Login registration uses macOS Service Management; approve it in System Settings if requested. Closing the window leaves the menu bar control running. Pause stops the current session; Quit releases all assertions. Resume remains an independent preference, so reopening the app starts a new session when enabled. Timed sessions restart with their full duration on app launch when resume is enabled.
 
 Manual lock, logout, lid closure, low battery, and managed security policies still apply. User-activity assertions are not a guarantee against every idle-logout policy. No keyboard or mouse events are injected. No Accessibility permission is required. Preferences stay locally in the app’s stable macOS defaults domain; no network requests or analytics run in the app.
 

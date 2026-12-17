@@ -4,7 +4,7 @@
 | --- | --- |
 | App ID / repository slug | `stay-awake` |
 | Display name | Stay Awake |
-| Description | Keep your Mac awake with a menu bar toggle, timers, and automatic startup—no daily reset. |
+| Description | Keep Your Computer Awake |
 | GitHub repository | https://github.com/MichaelBrandonFalk/stay-awake |
 | Landing page | https://michaelbrandonfalk.github.io/stay-awake/ |
 | Release manifest | https://michaelbrandonfalk.github.io/stay-awake/sweet-suite-release.json |
