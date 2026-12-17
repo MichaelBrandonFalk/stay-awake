@@ -200,7 +200,7 @@ struct ContentView: View {
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }.font(.caption)
             }
-        }.padding(28).frame(width: 510, height: 510).background(Color(nsColor: .windowBackgroundColor)).onAppear { model.refreshLogin() }
+        }.padding(28).frame(width: 510, height: 590).background(Color(nsColor: .windowBackgroundColor)).onAppear { model.refreshLogin() }
     }
 }
 
@@ -212,7 +212,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let others = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "com.michaelbrandonfalk.stay-awake").filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
         if let other = others.first { other.activate(); NSApp.terminate(nil); return }
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 510, height: 510), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 510, height: 590), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
         window.appearance = NSAppearance(named: .darkAqua)
         window.title = "Stay Awake"; window.contentView = NSHostingView(rootView: ContentView(model: model)); window.center(); window.delegate = self
         window.isReleasedWhenClosed = false
